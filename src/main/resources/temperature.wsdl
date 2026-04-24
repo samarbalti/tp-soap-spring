@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="TemperatureService"
+             targetNamespace="http://example.com/temperature"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://example.com/temperature"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <types>
+        <xsd:schema targetNamespace="http://example.com/temperature">
+
+            <xsd:element name="CelsiusToFahrenheitRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="celsius" type="xsd:float"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="CelsiusToFahrenheitResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="fahrenheit" type="xsd:float"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="FahrenheitToCelsiusRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="fahrenheit" type="xsd:float"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="FahrenheitToCelsiusResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="celsius" type="xsd:float"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="CelsiusToKelvinRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="celsius" type="xsd:float"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="CelsiusToKelvinResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="kelvin" type="xsd:float"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+        </xsd:schema>
+    </types>
+
+    <message name="CelsiusToFahrenheitInput">
+        <part name="parameters" element="tns:CelsiusToFahrenheitRequest"/>
+    </message>
+    <message name="CelsiusToFahrenheitOutput">
+        <part name="parameters" element="tns:CelsiusToFahrenheitResponse"/>
+    </message>
+    <message name="FahrenheitToCelsiusInput">
+        <part name="parameters" element="tns:FahrenheitToCelsiusRequest"/>
+    </message>
+    <message name="FahrenheitToCelsiusOutput">
+        <part name="parameters" element="tns:FahrenheitToCelsiusResponse"/>
+    </message>
+    <message name="CelsiusToKelvinInput">
+        <part name="parameters" element="tns:CelsiusToKelvinRequest"/>
+    </message>
+    <message name="CelsiusToKelvinOutput">
+        <part name="parameters" element="tns:CelsiusToKelvinResponse"/>
+    </message>
+
+    <portType name="TemperaturePortType">
+        <operation name="CelsiusToFahrenheit">
+            <input message="tns:CelsiusToFahrenheitInput"/>
+            <output message="tns:CelsiusToFahrenheitOutput"/>
+        </operation>
+        <operation name="FahrenheitToCelsius">
+            <input message="tns:FahrenheitToCelsiusInput"/>
+            <output message="tns:FahrenheitToCelsiusOutput"/>
+        </operation>
+        <operation name="CelsiusToKelvin">
+            <input message="tns:CelsiusToKelvinInput"/>
+            <output message="tns:CelsiusToKelvinOutput"/>
+        </operation>
+    </portType>
+
+    <binding name="TemperatureBinding" type="tns:TemperaturePortType">
+        <soap:binding style="document"
+                      transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="CelsiusToFahrenheit">
+            <soap:operation soapAction="CelsiusToFahrenheit"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+        <operation name="FahrenheitToCelsius">
+            <soap:operation soapAction="FahrenheitToCelsius"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+        <operation name="CelsiusToKelvin">
+            <soap:operation soapAction="CelsiusToKelvin"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+    </binding>
+
+    <service name="TemperatureService">
+        <port name="TemperaturePort" binding="tns:TemperatureBinding">
+            <soap:address location="http://localhost:8080/ws/temperature"/>
+        </port>
+    </service>
+
+</definitions>
